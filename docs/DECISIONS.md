@@ -72,3 +72,6 @@ Cada decisão traz o motivo. Mudar uma delas exige registrar aqui.
 - **Tiles do OpenFreeMap** (estilo `dark`), gratuitos e sem cadastro; trocar por MapTiler/Stadia é mudar `STYLE_URL`. Atribuição OSM/OpenMapTiles fica visível (exigência da licença).
 - **O ponto vem do servidor**: o `service-versus` geocodifica (Nominatim) ao salvar o endereço. Endereço vago (só cidade/bairro) ou não achado = sem pino; a batalha fica só na lista. Pino errado é pior que nenhum.
 - Balão do pino montado com `textContent` (nome e endereço vêm de quem organiza: nada de `innerHTML`).
+
+## Fluxo de trabalho (02/12/2026)
+- **Sem skill de agente no repositório**: o ciclo (risco, revisão do próprio diff, prova) está no `AGENTS.md`, que vale para qualquer ferramenta; o checklist do protótipo legado foi da skill `cerberus` para `docs/legado/review-checklist.md`. Motivo: a skill só valia no Claude Code e tinha cópias divergentes em outros repositórios.
