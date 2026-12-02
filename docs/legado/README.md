@@ -79,4 +79,4 @@ Vercel (projeto `versusproject`, preset **Other**, sem build). Cada push na `mai
 1. [AGENTS.md](AGENTS.md): regras do repositório (para humanos e agentes).
 2. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): estado, `derive()`, render e eventos.
 3. [docs/DECISIONS.md](docs/DECISIONS.md): por que está assim.
-4. [.claude/skills/cerberus](.claude/skills/cerberus/SKILL.md): fluxo de trabalho do agente (Claude Code).
+4. [review-checklist.md](review-checklist.md): ciclo de trabalho e checklist de revisão (pessoas e agentes).
