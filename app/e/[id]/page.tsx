@@ -59,7 +59,10 @@ export default async function EditionPage({ params }: PageProps<'/e/[id]'>) {
                 <span className="muted" style={{ minWidth: 110 }}>
                   {phaseLabel(m.phase)}
                 </span>
-                <span>{`${m.a ?? '—'} ${m.scoreA} × ${m.scoreB} ${m.b ?? '—'}`}</span>
+                <span>
+                  <McName name={m.a} handle={m.aHandle} /> {`${m.scoreA} × ${m.scoreB}`}{' '}
+                  <McName name={m.b} handle={m.bHandle} />
+                </span>
               </li>
             ))}
         </ul>
@@ -73,13 +76,25 @@ function MatchBox({ m }: { m: PublicMatch }) {
   return (
     <div className="match">
       <div className={`slot ${side(m.a) ?? ''}`}>
-        <span>{m.a ?? '—'}</span>
+        <McName name={m.a} handle={m.aHandle} />
         <span>{m.scoreA}</span>
       </div>
       <div className={`slot ${side(m.b) ?? ''}`}>
-        <span>{m.b ?? '—'}</span>
+        <McName name={m.b} handle={m.bHandle} />
         <span>{m.scoreB}</span>
       </div>
     </div>
+  );
+}
+
+/** Nome do MC; vira link quando o perfil dele foi aprovado. */
+function McName({ name, handle }: { name: string | null; handle?: string | null }) {
+  if (!name) return <span>—</span>;
+  return handle ? (
+    <Link className="link" href={`/mc/${handle}`}>
+      {name}
+    </Link>
+  ) : (
+    <span>{name}</span>
   );
 }
