@@ -233,3 +233,40 @@ footer {
 .pin p {
   margin: 4px 0 0;
 }
+
+/* Selo da batalha: Verificada em amarelo cheio; Livre só contorno. "Ao vivo" em contorno amarelo (sem vermelho: vermelho é derrota). */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--outline);
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--on-surface);
+}
+
+.tag-verified {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--surface);
+}
+
+.tag-live {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.about {
+  white-space: pre-line;
+}
+
+.medals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 12px 0;
+  list-style: none;
+}
