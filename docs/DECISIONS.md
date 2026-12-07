@@ -75,3 +75,8 @@ Cada decisão traz o motivo. Mudar uma delas exige registrar aqui.
 
 ## Fluxo de trabalho (02/12/2026)
 - **Sem skill de agente no repositório**: o ciclo (risco, revisão do próprio diff, prova) está no `AGENTS.md`, que vale para qualquer ferramenta; o checklist do protótipo legado foi da skill `cerberus` para `docs/legado/review-checklist.md`. Motivo: a skill só valia no Claude Code e tinha cópias divergentes em outros repositórios.
+
+## Versus 2.0, Fatia 7 (07/12/2026)
+- **Verificada | Livre** na UI; a API segue `official | clandestine`. "Oficial" soava como liga concorrente e "clandestina" como ilegal.
+- **QR da praça abre `/b/[slug]`**: por isso essa página revalida a cada 30 s (AO VIVO e resultado novo aparecem rápido). Chave ao vivo no portal ficou fora.
+- **`/mc/[handle]`** só de perfil aprovado (a API dá 404 para pendente/recusado). O ranking da batalha é por nome e não traz handle: nome no ranking não vira link.

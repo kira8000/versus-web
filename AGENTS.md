@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Agent guidelines — versus-web (portal público)
 
-Vitrine pública do Versus: onde e quando tem batalha de rima, ranking de cada batalha e a chave de cada edição concluída. Next.js 16 (App Router) na Vercel, ISR por tempo (5 min). Lê só `GET /v1/public/*` do `service-versus` (production por padrão; `VERSUS_API_URL` troca). Organizar batalha é no app `versus-app`, não aqui.
+Vitrine pública do Versus: onde e quando tem batalha de rima, ranking de cada batalha e a chave de cada edição concluída. Next.js 16 (App Router) na Vercel, ISR por tempo (5 min; 30 s em `/b/[slug]`). Lê só `GET /v1/public/*` do `service-versus` (production por padrão; `VERSUS_API_URL` troca). Organizar batalha é no app `versus-app`, não aqui.
 
 ## Comandos
 
@@ -27,6 +27,7 @@ npm run build            # confira a tabela de rotas: / e /b/* com Revalidate 5m
 | `app/page.tsx` | `/`: batalhas (nome, cidade, dia/horário, endereço com link do OpenStreetMap) |
 | `app/b/[slug]/page.tsx` | `/b/[slug]`: batalha com ranking e edições concluídas; `generateStaticParams` pré-gera as que existem |
 | `app/e/[id]/page.tsx` | `/e/[id]`: edição com a chave (ou lista de confrontos do palco antigo); gerada no 1º acesso |
+| `app/mc/[handle]/page.tsx` | `/mc/[handle]`: MC aprovado com campanha, medalhas e histórico por edição; adversário com perfil vira link |
 | `lib/api.ts` | Cliente da API pública; 404 → `null` → `notFound()` |
 | `lib/map.ts` + `app/BattlesMap.tsx` | Pinos e enquadramento do mapa (pura, testada) + mapa MapLibre/OpenFreeMap só no cliente |
 | `lib/bracket.ts` | **Lógica pura**: chave a partir dos confrontos, com a mesma checagem do `sandboxFromDetail` do app |

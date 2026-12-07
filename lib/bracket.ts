@@ -4,6 +4,9 @@ export type PublicMatch = {
   sortOrder: number;
   a: string | null;
   b: string | null;
+  /** @ do MC com perfil aprovado (link para /mc/<handle>); ausente na API antiga. */
+  aHandle?: string | null;
+  bHandle?: string | null;
   scoreA: number;
   scoreB: number;
   winner: string | null;
