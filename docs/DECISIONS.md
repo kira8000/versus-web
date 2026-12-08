@@ -80,3 +80,8 @@ Cada decisão traz o motivo. Mudar uma delas exige registrar aqui.
 - **Verificada | Livre** na UI; a API segue `official | clandestine`. "Oficial" soava como liga concorrente e "clandestina" como ilegal.
 - **QR da praça abre `/b/[slug]`**: por isso essa página revalida a cada 30 s (AO VIVO e resultado novo aparecem rápido). Chave ao vivo no portal ficou fora.
 - **`/mc/[handle]`** só de perfil aprovado (a API dá 404 para pendente/recusado). O ranking da batalha é por nome e não traz handle: nome no ranking não vira link.
+
+## Relatório para edital (08/12/2026)
+- **`/r/[id]`** mostra o relatório que o organizador gera no app (`GET /v1/public/reports/:id`). Os números ficam congelados no servidor, então a página fica 1 dia em cache. Ela é `noindex`: o link é de quem recebe, não de buscador.
+- **MC só como contagem.** O nome do campeão aparece só se o organizador pediu. Presença é mínimo (só quem confirmou pelo app), e a página diz isso.
+- **Impressão:** `@media print` deixa o papel branco e esconde topo e rodapé do site, para salvar em PDF e anexar ao edital.
