@@ -1,5 +1,6 @@
 import type { PublicMatch } from './bracket';
 import type { BattleKind } from './mc';
+import type { PublicReport } from './report';
 
 /** Só a API pública (sem login). Production por padrão: o portal mostra batalhas reais. */
 const API = (process.env.VERSUS_API_URL ?? 'https://service-versus-production.up.railway.app').replace(/\/+$/, '');
@@ -88,6 +89,9 @@ export const getOrganization = (slug: string) =>
 export const getEdition = (id: string) => get<PublicEdition>(`/editions/${encodeURIComponent(id)}`);
 
 export const getMc = (handle: string) => get<PublicMc>(`/mcs/${encodeURIComponent(handle)}`);
+
+/** Relatório congelado: não muda depois de gerado, então o cache pode ser longo. */
+export const getReport = (id: string) => get<PublicReport>(`/reports/${encodeURIComponent(id)}`, 86400);
 
 export const instagramUrl = (handle: string) => `https://www.instagram.com/${encodeURIComponent(handle.replace(/^@/, ''))}/`;
 

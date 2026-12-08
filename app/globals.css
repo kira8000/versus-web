@@ -270,3 +270,86 @@ footer {
   margin: 12px 0;
   list-style: none;
 }
+
+/* Relatório para edital (/r/[id]): números grandes, tabela legível e impressão em papel branco. */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.metric {
+  padding: 12px;
+  border: 1px solid var(--outline);
+  border-radius: 4px;
+}
+
+.metric dt {
+  font-weight: 700;
+}
+
+.metric dd {
+  margin: 4px 0 0;
+}
+
+.metric .display {
+  font-size: 32px;
+  color: var(--yellow);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.report-table th,
+.report-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--outline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.report-foot {
+  margin-top: 24px;
+}
+
+@media print {
+  body:has(.report) {
+    background: #fff;
+    color: #000;
+  }
+
+  body:has(.report) .top,
+  body:has(.report) footer {
+    display: none;
+  }
+
+  .report .muted,
+  .report .link {
+    color: #333;
+  }
+
+  .report .tag,
+  .report .metric,
+  .report-table th,
+  .report-table td {
+    border-color: #999;
+    color: #000;
+    background: none;
+  }
+
+  .report .metric .display {
+    color: #000;
+  }
+
+  .report .metric,
+  .report-table tr {
+    break-inside: avoid;
+  }
+}

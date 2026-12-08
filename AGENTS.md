@@ -28,6 +28,7 @@ npm run build            # confira a tabela de rotas: / e /b/* com Revalidate 5m
 | `app/b/[slug]/page.tsx` | `/b/[slug]`: batalha com ranking e edições concluídas; `generateStaticParams` pré-gera as que existem |
 | `app/e/[id]/page.tsx` | `/e/[id]`: edição com a chave (ou lista de confrontos do palco antigo); gerada no 1º acesso |
 | `app/mc/[handle]/page.tsx` | `/mc/[handle]`: MC aprovado com campanha, medalhas e histórico por edição; adversário com perfil vira link |
+| `app/r/[id]/page.tsx` | `/r/[id]`: relatório para edital congelado (números do período, continuidade por mês, edições); `noindex`, impressão em papel branco |
 | `lib/api.ts` | Cliente da API pública; 404 → `null` → `notFound()` |
 | `lib/map.ts` + `app/BattlesMap.tsx` | Pinos e enquadramento do mapa (pura, testada) + mapa MapLibre/OpenFreeMap só no cliente |
 | `lib/bracket.ts` | **Lógica pura**: chave a partir dos confrontos, com a mesma checagem do `sandboxFromDetail` do app |
